@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="ROBLIN – deine eigene Gaming-Welt">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>ROBLIN</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1020;--panel:#151d32;--muted:#aab5ca;--accent:#8b5cf6;--line:#29344d}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0,#26305a 0,transparent 38%),var(--bg);color:#fff;font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+    header{padding:24px 18px 14px;max-width:980px;margin:auto}h1{font-size:clamp(34px,8vw,56px);margin:0;letter-spacing:2px}header p{color:var(--muted);margin:5px 0}
+    main{max-width:980px;margin:auto;padding:12px 16px 40px}.hero,.panel,.game{background:linear-gradient(145deg,#1b2540,#11192c);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 12px 32px #0003}
+    .hero{margin-bottom:18px}.hero strong{color:#c4b5fd}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+    .game{min-height:180px;display:flex;flex-direction:column;justify-content:space-between}.emoji{font-size:34px}.game h2{font-size:19px;margin:8px 0 4px}.game p,.small{color:var(--muted);font-size:13px;margin:0}
+    button{border:0;border-radius:12px;padding:11px 14px;background:var(--accent);color:white;font-weight:700;font-size:14px;cursor:pointer;margin-top:12px}
+    button.secondary{background:#293653}button:active{transform:scale(.98)}.tag{display:inline-block;font-size:11px;border:1px solid #6d5aa8;color:#ddd0ff;padding:4px 8px;border-radius:20px;margin-top:8px}
+    .panel{margin-top:18px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.hidden{display:none!important}
+    input{background:#0b1224;border:1px solid var(--line);color:white;padding:11px;border-radius:10px;min-width:0;flex:1}
+    .notice{background:#302817;border:1px solid #80632a;color:#ffe7b0;border-radius:12px;padding:12px;font-size:13px;line-height:1.45;margin-top:14px}
+    footer{text-align:center;color:#71809b;font-size:12px;padding:24px}
+  </style>
+</head>
+<body>
+<header><h1>ROBLIN<span style="color:#a78bfa">.</span></h1><p>Deine Gaming-Welt. Deine Regeln.</p></header>
+<main>
+  <section class="hero">
+    <strong>Willkommen bei ROBLIN!</strong>
+    <p class="small" style="margin-top:6px">Wähle ein Spiel oder öffne den privaten-Server-Bereich.</p>
+    <div class="row"><button onclick="show('games')">Spiele entdecken</button><button class="secondary" onclick="show('servers')">Private Server</button></div>
+  </section>
+  <section id="games">
+    <div class="grid">
+      <article class="game"><div><div class="emoji">🧠</div><h2>Steal a Brainrot</h2><p>Brainrots, Pets, Events und Admin-Funktionen.</p><span class="tag">Admin-Bereich geplant</span></div><button onclick="openGame('Steal a Brainrot')">Öffnen</button></article>
+      <article class="game"><div><div class="emoji">🏎️</div><h2>Miami Racing</h2><p>Rennspiel – fahre um die Bestzeit.</p></div><button onclick="openGame('Miami Racing')">Öffnen</button></article>
+      <article class="game"><div><div class="emoji">🏃</div><h2>Mega Obby</h2><p>Ein Hindernisparcours mit vielen Levels.</p></div><button onclick="openGame('Mega Obby')">Öffnen</button></article>
+      <article class="game"><div><div class="emoji">🥚</div><h2>Steal an Egg</h2><p>Eier sammeln, Speed verbessern und spielen.</p><span class="tag">Admin-Bereich geplant</span></div><button onclick="openGame('Steal an Egg')">Öffnen</button></article>
+      <article class="game"><div><div class="emoji">🌋</div><h2>Survive Lava for Brainrots</h2><p>Überlebe die Lava und sammle Brainrots.</p><span class="tag">Admin-Bereich geplant</span></div><button onclick="openGame('Survive Lava for Brainrots')">Öffnen</button></article>
+    </div>
+  </section>
+  <section id="servers" class="panel hidden">
+    <h2>🌐 Private Server</h2>
+    <p class="small">Hier ist zunächst die Oberfläche. Echte Online-Server, Einladungen und Spielstände benötigen noch einen verbundenen Backend-Server.</p>
+    <div class="row" style="margin-top:14px"><input id="serverName" maxlength="24" placeholder="Name deines Servers"><button onclick="createServer()">Server erstellen</button></div>
+    <div id="serverResult" class="small" style="margin-top:12px"></div>
+    <button class="secondary" onclick="show('games')">Zurück zu den Spielen</button>
+  </section>
+  <section id="detail" class="panel hidden">
+    <h2 id="detailTitle">Spiel</h2><p class="small">Dies ist der ROBLIN-App-Prototyp. Das eigentliche Spiel und der Mehrspielerbetrieb werden als nächste Entwicklungsstufe eingebaut.</p>
+    <div class="notice">Noch nicht mit echten Spielservern verbunden. Es werden hier keine echten Spieler, Käufe oder Spielstände gespeichert.</div>
+    <button class="secondary" onclick="show('games')">Zurück</button>
+  </section>
+  <section class="notice">
+    <b>Installieren:</b> Auf Android im Browser „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen. Auf dem iPhone in Safari „Teilen“ → „Zum Home-Bildschirm“. Dafür muss ROBLIN später über eine HTTPS-Adresse veröffentlicht werden.
+  </section>
+</main>
+<footer>ROBLIN • Früher Prototyp</footer>
+<script>
+  if ('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+  function show(id){['games','servers','detail'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));}
+  function openGame(name){document.getElementById('detailTitle').textContent=name;show('detail');}
+  function createServer(){const n=document.getElementById('serverName').value.trim();document.getElementById('serverResult').textContent=n?'„'+n+'“ ist als Demo-Server vorgemerkt. Ein echter privater Server ist noch nicht gestartet.':'Bitte gib deinem Server einen Namen.';}
+</script>
+</body></html>
