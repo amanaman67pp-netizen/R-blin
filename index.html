@@ -1,66 +1,99 @@
 <!doctype html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#111827">
-  <meta name="description" content="ROBLIN – deine eigene Gaming-Welt">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <title>ROBLIN</title>
-  <style>
-    :root{color-scheme:dark;--bg:#0b1020;--panel:#151d32;--muted:#aab5ca;--accent:#8b5cf6;--line:#29344d}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0,#26305a 0,transparent 38%),var(--bg);color:#fff;font:16px system-ui,-apple-system,Segoe UI,sans-serif}
-    header{padding:24px 18px 14px;max-width:980px;margin:auto}h1{font-size:clamp(34px,8vw,56px);margin:0;letter-spacing:2px}header p{color:var(--muted);margin:5px 0}
-    main{max-width:980px;margin:auto;padding:12px 16px 40px}.hero,.panel,.game{background:linear-gradient(145deg,#1b2540,#11192c);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 12px 32px #0003}
-    .hero{margin-bottom:18px}.hero strong{color:#c4b5fd}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
-    .game{min-height:180px;display:flex;flex-direction:column;justify-content:space-between}.emoji{font-size:34px}.game h2{font-size:19px;margin:8px 0 4px}.game p,.small{color:var(--muted);font-size:13px;margin:0}
-    button{border:0;border-radius:12px;padding:11px 14px;background:var(--accent);color:white;font-weight:700;font-size:14px;cursor:pointer;margin-top:12px}
-    button.secondary{background:#293653}button:active{transform:scale(.98)}.tag{display:inline-block;font-size:11px;border:1px solid #6d5aa8;color:#ddd0ff;padding:4px 8px;border-radius:20px;margin-top:8px}
-    .panel{margin-top:18px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.hidden{display:none!important}
-    input{background:#0b1224;border:1px solid var(--line);color:white;padding:11px;border-radius:10px;min-width:0;flex:1}
-    .notice{background:#302817;border:1px solid #80632a;color:#ffe7b0;border-radius:12px;padding:12px;font-size:13px;line-height:1.45;margin-top:14px}
-    footer{text-align:center;color:#71809b;font-size:12px;padding:24px}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10172b">
+<link rel="manifest" href="manifest.webmanifest">
+<title>ROBLIN – Five Games</title>
+<style>
+:root{--bg:#0b1020;--panel:#17213a;--line:#34415f;--accent:#8b5cf6;--text:#f7f8ff;--muted:#aab5ca}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#344477 0,transparent 45%),var(--bg);color:var(--text);font:16px system-ui,Arial,sans-serif}
+header{max-width:1000px;margin:auto;padding:22px 16px 10px}h1{font-size:clamp(34px,8vw,52px);margin:0;letter-spacing:2px}header p{color:var(--muted);margin:4px 0}
+main{max-width:1000px;margin:auto;padding:12px 14px 40px}.panel,.gamecard{background:linear-gradient(145deg,#202c4a,#141d32);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 28px #0003}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.gamecard{min-height:170px;display:flex;flex-direction:column;justify-content:space-between}.emoji{font-size:34px}.gamecard h2{margin:7px 0 3px;font-size:19px}.muted{color:var(--muted);font-size:13px}
+button{border:0;border-radius:11px;background:var(--accent);color:white;padding:11px 15px;font-weight:750;font-size:15px;cursor:pointer;margin:4px 4px 4px 0}button.secondary{background:#34415f}button:disabled{opacity:.5}
+.hidden{display:none!important}.toprow{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.stage{background:#0b1224;border:1px solid #394765;border-radius:14px;min-height:300px;position:relative;overflow:hidden;margin-top:12px}
+canvas{display:block;width:100%;height:auto;max-height:58vh;touch-action:none}.stats{display:flex;gap:12px;flex-wrap:wrap;color:#d9def0;font-weight:650;margin:10px 0}.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:10px}.controls button{min-width:64px;min-height:48px;font-size:19px}.message{background:#263653;padding:12px;border-radius:12px;margin:10px 0;color:#e8eaff}.smallbtn{font-size:13px;padding:8px 11px}footer{text-align:center;color:#71809b;padding:24px;font-size:12px}
+</style>
 </head>
 <body>
-<header><h1>ROBLIN<span style="color:#a78bfa">.</span></h1><p>Deine Gaming-Welt. Deine Regeln.</p></header>
+<header><h1>ROBLIN<span style="color:#a78bfa">.</span></h1><p>Five Games · Deine Gaming-Welt</p></header>
 <main>
-  <section class="hero">
-    <strong>Willkommen bei ROBLIN!</strong>
-    <p class="small" style="margin-top:6px">Wähle ein Spiel oder öffne den privaten-Server-Bereich.</p>
-    <div class="row"><button onclick="show('games')">Spiele entdecken</button><button class="secondary" onclick="show('servers')">Private Server</button></div>
-  </section>
-  <section id="games">
-    <div class="grid">
-      <article class="game"><div><div class="emoji">🧠</div><h2>Steal a Brainrot</h2><p>Brainrots, Pets, Events und Admin-Funktionen.</p><span class="tag">Admin-Bereich geplant</span></div><button onclick="openGame('Steal a Brainrot')">Öffnen</button></article>
-      <article class="game"><div><div class="emoji">🏎️</div><h2>Miami Racing</h2><p>Rennspiel – fahre um die Bestzeit.</p></div><button onclick="openGame('Miami Racing')">Öffnen</button></article>
-      <article class="game"><div><div class="emoji">🏃</div><h2>Mega Obby</h2><p>Ein Hindernisparcours mit vielen Levels.</p></div><button onclick="openGame('Mega Obby')">Öffnen</button></article>
-      <article class="game"><div><div class="emoji">🥚</div><h2>Steal an Egg</h2><p>Eier sammeln, Speed verbessern und spielen.</p><span class="tag">Admin-Bereich geplant</span></div><button onclick="openGame('Steal an Egg')">Öffnen</button></article>
-      <article class="game"><div><div class="emoji">🌋</div><h2>Survive Lava for Brainrots</h2><p>Überlebe die Lava und sammle Brainrots.</p><span class="tag">Admin-Bereich geplant</span></div><button onclick="openGame('Survive Lava for Brainrots')">Öffnen</button></article>
-    </div>
-  </section>
-  <section id="servers" class="panel hidden">
-    <h2>🌐 Private Server</h2>
-    <p class="small">Hier ist zunächst die Oberfläche. Echte Online-Server, Einladungen und Spielstände benötigen noch einen verbundenen Backend-Server.</p>
-    <div class="row" style="margin-top:14px"><input id="serverName" maxlength="24" placeholder="Name deines Servers"><button onclick="createServer()">Server erstellen</button></div>
-    <div id="serverResult" class="small" style="margin-top:12px"></div>
-    <button class="secondary" onclick="show('games')">Zurück zu den Spielen</button>
-  </section>
-  <section id="detail" class="panel hidden">
-    <h2 id="detailTitle">Spiel</h2><p class="small">Dies ist der ROBLIN-App-Prototyp. Das eigentliche Spiel und der Mehrspielerbetrieb werden als nächste Entwicklungsstufe eingebaut.</p>
-    <div class="notice">Noch nicht mit echten Spielservern verbunden. Es werden hier keine echten Spieler, Käufe oder Spielstände gespeichert.</div>
-    <button class="secondary" onclick="show('games')">Zurück</button>
-  </section>
-  <section class="notice">
-    <b>Installieren:</b> Auf Android im Browser „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen. Auf dem iPhone in Safari „Teilen“ → „Zum Home-Bildschirm“. Dafür muss ROBLIN später über eine HTTPS-Adresse veröffentlicht werden.
-  </section>
-</main>
-<footer>ROBLIN • Früher Prototyp</footer>
+<section id="home">
+<div class="panel" style="margin-bottom:14px"><b>Willkommen bei ROBLIN!</b><p class="muted">Wähle ein Spiel. Alle fünf Spiele laufen direkt in deinem Browser.</p><div class="stats"><span>🎮 5 Spiele</span><span>📱 Handy-kompatibel</span><span>💾 Lokale Bestwerte</span></div></div>
+<div class="grid">
+<article class="gamecard"><div><div class="emoji">🌋</div><h2>Survive Lava for Brainrots</h2><p class="muted">Springe über Plattformen und sammle Brainrots.</p></div><button onclick="start('lava')">Spielen</button></article>
+<article class="gamecard"><div><div class="emoji">🧠</div><h2>Steal a Brainrot</h2><p class="muted">Sammle Brainrots, verdiene Münzen und verbessere deine Sammlung.</p></div><button onclick="start('brain')">Spielen</button></article>
+<article class="gamecard"><div><div class="emoji">🏎️</div><h2>Miami Racing</h2><p class="muted">Weiche dem Verkehr aus und knacke deinen Rekord.</p></div><button onclick="start('race')">Spielen</button></article>
+<article class="gamecard"><div><div class="emoji">🏃</div><h2>Mega Obby</h2><p class="muted">Springe über Hindernisse bis zum Ziel.</p></div><button onclick="start('obby')">Spielen</button></article>
+<article class="gamecard"><div><div class="emoji">🥚</div><h2>Steal an Egg</h2><p class="muted">Finde Eier und sammle Punkte.</p></div><button onclick="start('egg')">Spielen</button></article>
+</div>
+</section>
+<section id="play" class="hidden">
+<div class="toprow"><div><h2 id="gameTitle" style="margin:0">Spiel</h2><div class="muted" id="gameHelp"></div></div><button class="secondary" onclick="back()">← Zurück</button></div>
+<div class="stats"><span id="score">Punkte: 0</span><span id="extra">Rekord: 0</span><span id="status">Bereit</span></div>
+<div id="message" class="message">Drücke Start, um loszulegen.</div>
+<div class="stage"><canvas id="c" width="800" height="440"></canvas></div>
+<div class="controls" id="controls"></div>
+<div style="text-align:center;margin-top:8px"><button id="startBtn" onclick="begin()">▶ Start / Neu starten</button><button class="secondary" onclick="pauseGame()">Ⅱ Pause</button></div>
+</section>
+</main><footer>ROBLIN • Browser-Spielesammlung</footer>
 <script>
-  if ('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-  function show(id){['games','servers','detail'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));}
-  function openGame(name){document.getElementById('detailTitle').textContent=name;show('detail');}
-  function createServer(){const n=document.getElementById('serverName').value.trim();document.getElementById('serverResult').textContent=n?'„'+n+'“ ist als Demo-Server vorgemerkt. Ein echter privater Server ist noch nicht gestartet.':'Bitte gib deinem Server einen Namen.';}
+const $=id=>document.getElementById(id),cv=$('c'),ctx=cv.getContext('2d');
+let mode='',running=false,raf=0,last=0,score=0,record=0,keys={},state={},touch={};
+const titles={lava:'🌋 Survive Lava for Brainrots',brain:'🧠 Steal a Brainrot',race:'🏎️ Miami Racing',obby:'🏃 Mega Obby',egg:'🥚 Steal an Egg'};
+const helps={lava:'Benutze ← → und ↑ zum Springen. Auf dem Handy die Tasten unten.',brain:'Tippe auf Brainrots, um sie zu sammeln. Kaufe Upgrades für mehr Münzen.',race:'Weiche den Autos aus. Benutze ← und →.',obby:'Springe mit ↑ über die Hindernisse. ← und → bewegen dich.',egg:'Tippe die erscheinenden Eier an, bevor sie verschwinden.'};
+function back(){running=false;cancelAnimationFrame(raf);$('play').classList.add('hidden');$('home').classList.remove('hidden')}
+function start(m){mode=m;score=0;record=Number(localStorage['rb-'+m]||0);$('home').classList.add('hidden');$('play').classList.remove('hidden');$('gameTitle').textContent=titles[m];$('gameHelp').textContent=helps[m];$('message').textContent='Drücke Start, um loszulegen.';$('score').textContent='Punkte: 0';$('extra').textContent='Rekord: '+record;$('status').textContent='Bereit';setupControls();drawIdle()}
+function setupControls(){let labels=mode==='brain'||mode==='egg'?[]:['◀','▲','▶'];$('controls').innerHTML=labels.map((v,i)=>`<button class="secondary" data-k="${['left','up','right'][i]}">${v}</button>`).join('');$('controls').querySelectorAll('button').forEach(b=>{let k=b.dataset.k;b.onpointerdown=e=>{e.preventDefault();touch[k]=true};b.onpointerup=b.onpointerleave=()=>touch[k]=false});}
+function drawIdle(){ctx.fillStyle='#0b1224';ctx.fillRect(0,0,800,440);ctx.fillStyle='#e9eaff';ctx.font='bold 30px system-ui';ctx.textAlign='center';ctx.fillText(titles[mode],400,190);ctx.font='18px system-ui';ctx.fillStyle='#aab5ca';ctx.fillText('Drücke Start / Neu starten',400,235)}
+function begin(){cancelAnimationFrame(raf);score=0;running=true;last=0;keys={};touch={};init();$('message').textContent=mode==='brain'?'Klicke auf die Brainrots!':'Viel Erfolg!';$('status').textContent='Läuft';raf=requestAnimationFrame(loop)}
+function pauseGame(){if(!running)return;running=false;cancelAnimationFrame(raf);$('status').textContent='Pausiert';$('message').textContent='Pausiert – drücke Start, um neu zu beginnen.'}
+function init(){
+state={t:0,items:[],player:{x:120,y:330,vx:0,vy:0,on:false,lane:1},coins:0,upgrade:1,health:3,world:0};
+if(mode==='lava'||mode==='obby'){state.player.y=mode==='lava'?320:330;state.platforms=mode==='lava'?[{x:0,y:370,w:800,h:70},{x:180,y:300,w:110,h:14},{x:360,y:245,w:110,h:14},{x:550,y:190,w:110,h:14}]:[{x:0,y:370,w:800,h:70},{x:180,y:310,w:90,h:14},{x:340,y:250,w:90,h:14},{x:510,y:190,w:90,h:14},{x:680,y:130,w:90,h:14}];state.hazards=[]}
+if(mode==='race'){state.player.x=380;state.player.y=350;state.lane=1;state.spawn=0}
+if(mode==='brain'){state.coins=0;state.upgrade=1;spawnBrain()}
+if(mode==='egg'){spawnEgg()}
+}
+function spawnBrain(){state.items=[];for(let i=0;i<5;i++)state.items.push({x:100+i*150,y:130+(i%2)*120,r:34,emoji:['🧠','🐸','🦊','🐼','👾'][i],value:(i+1)*state.upgrade})}
+function spawnEgg(){state.items=[];for(let i=0;i<3;i++)state.items.push({x:100+Math.random()*600,y:90+Math.random()*260,r:25,emoji:['🥚','🐣','💎'][Math.floor(Math.random()*3)],life:3.8})}
+function loop(ts){if(!running)return;let dt=Math.min(.035,(ts-last||16)/1000);last=ts;state.t+=dt;update(dt);render();if(running)raf=requestAnimationFrame(loop)}
+function down(k){return keys[k]||touch[k]}
+function update(dt){
+if(mode==='brain'||mode==='egg'){if(mode==='egg'){for(let a of state.items)a.life-=dt;if(state.items.some(a=>a.life<=0)){state.items=state.items.filter(a=>a.life>0);if(state.items.length<3)state.items.push({x:70+Math.random()*660,y:70+Math.random()*300,r:25,emoji:'🥚',life:3.8})}}return}
+let p=state.player;
+if(mode==='lava'||mode==='obby'){
+p.vx=(down('right')?230:0)-(down('left')?230:0);p.x=Math.max(15,Math.min(785,p.x+p.vx*dt));
+if(down('up')&&p.on){p.vy=-480;p.on=false}
+p.vy+=950*dt;p.y+=p.vy*dt;p.on=false;
+for(let a of state.platforms){if(p.vy>=0&&p.x+18>a.x&&p.x-18<a.x+a.w&&p.y+20>=a.y&&p.y+20-p.vy*dt<=a.y){p.y=a.y-20;p.vy=0;p.on=true}}
+if(mode==='lava'){state.world+=dt*28;let lava=385-Math.min(170,state.world*.28);state.lavaY=lava;if(p.y+20>lava){end('Die Lava hat dich erwischt!');return}}
+else {state.world+=dt*45;if(p.y>440){end('Runtergefallen!');return}if(p.x>755&&p.y<145){score+=100;end('Ziel erreicht! +100 Punkte');return}for(let a of state.platforms.slice(1)){if(Math.abs(p.x-(a.x+a.w/2))<5&&Math.abs(p.y-(a.y-20))<6)score+=1}}
+if(p.y>470){end('Versuch es noch einmal!');return}
+score+=dt*2;
+}
+if(mode==='race'){
+state.spawn-=dt;if(state.spawn<=0){state.spawn=.75+Math.random()*.55;state.items.push({lane:Math.floor(Math.random()*3),y:-50})}
+for(let a of state.items)a.y+=300*dt;state.items=state.items.filter(a=>a.y<500);
+if(down('left')){p.lane=Math.max(0,p.lane-1);touch.left=false;keys.left=false}if(down('right')){p.lane=Math.min(2,p.lane+1);touch.right=false;keys.right=false}
+p.x=220+p.lane*180;p.y=350;
+if(state.items.some(a=>a.lane===p.lane&&a.y>300&&a.y<405)){end('Crash! Neuer Versuch?');return}score+=dt*10;
+}
+}
+function end(msg){running=false;$('status').textContent='Beendet';$('message').textContent=msg;record=Math.max(record,Math.floor(score));localStorage['rb-'+mode]=record;$('extra').textContent='Rekord: '+record;$('score').textContent='Punkte: '+Math.floor(score)}
+function render(){
+ctx.clearRect(0,0,800,440);ctx.fillStyle='#0b1224';ctx.fillRect(0,0,800,440);
+if(mode==='brain'){ctx.fillStyle='#202c4a';ctx.fillRect(0,330,800,110);ctx.fillStyle='#fff';ctx.font='22px system-ui';ctx.textAlign='left';ctx.fillText('Münzen: '+state.coins+'   Klicks bringen Brainrots!',22,38);state.items.forEach((a,i)=>{ctx.font='54px system-ui';ctx.textAlign='center';ctx.fillText(a.emoji,a.x,a.y);ctx.font='15px system-ui';ctx.fillText('+'+a.value,a.x,a.y+28)});ctx.fillStyle='#c4b5fd';ctx.font='18px system-ui';ctx.fillText('Upgrade kostet 20 Münzen – tippe unten auf Upgrade',400,400);$('controls').innerHTML='<button onclick="upgradeBrain()">⬆ Upgrade (20)</button>'; }
+else if(mode==='egg'){ctx.fillStyle='#1b2944';ctx.fillRect(0,0,800,440);state.items.forEach(a=>{ctx.font='48px system-ui';ctx.textAlign='center';ctx.fillText(a.emoji,a.x,a.y);ctx.beginPath();ctx.strokeStyle='#c4b5fd';ctx.arc(a.x,a.y-15,32,0,Math.PI*2);ctx.stroke()})}
+else if(mode==='race'){ctx.fillStyle='#243451';ctx.fillRect(130,0,540,440);ctx.strokeStyle='#e7eaff';ctx.setLineDash([25,20]);ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(310,0);ctx.lineTo(310,440);ctx.moveTo(490,0);ctx.lineTo(490,440);ctx.stroke();ctx.setLineDash([]);state.items.forEach(a=>drawCar(220+a.lane*180,a.y,'#f97373'));drawCar(state.player.x,state.player.y,'#67e8f9')}
+else {ctx.fillStyle='#1b2944';ctx.fillRect(0,0,800,440);if(mode==='lava'){let y=state.lavaY||385;ctx.fillStyle='#ef5b32';ctx.fillRect(0,y,800,440-y);ctx.fillStyle='#ffb15e';ctx.fillRect(0,y,800,8)}state.platforms.forEach(a=>{ctx.fillStyle='#6478a8';ctx.fillRect(a.x,a.y,a.w,a.h)});ctx.fillStyle='#8b5cf6';ctx.fillRect(state.player.x-16,state.player.y-20,32,40);ctx.font='26px system-ui';ctx.textAlign='center';ctx.fillText('🙂',state.player.x,state.player.y+7)}
+$('score').textContent='Punkte: '+Math.floor(score);
+}
+function drawCar(x,y,color){ctx.fillStyle=color;ctx.fillRect(x-27,y-38,54,76);ctx.fillStyle='#152238';ctx.fillRect(x-18,y-25,36,22);ctx.fillStyle='#101522';ctx.fillRect(x-32,y-25,7,18);ctx.fillRect(x+25,y-25,7,18);ctx.fillRect(x-32,y+18,7,18);ctx.fillRect(x+25,y+18,7,18)}
+function upgradeBrain(){if(state.coins>=20){state.coins-=20;state.upgrade++;spawnBrain();$('message').textContent='Upgrade gekauft! Brainrots geben jetzt mehr Münzen.'}else $('message').textContent='Du brauchst 20 Münzen.'}
+cv.addEventListener('pointerdown',e=>{if(!running)return;let r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*800/r.width,y=(e.clientY-r.top)*440/r.height;if(mode==='brain'){for(let a of state.items){if(Math.hypot(x-a.x,y-a.y)<48){state.coins+=a.value;score+=a.value;spawnBrain();break}}$('message').textContent='Münzen: '+state.coins}if(mode==='egg'){let i=state.items.findIndex(a=>Math.hypot(x-a.x,y-a.y)<48);if(i>=0){state.items.splice(i,1);score+=10;state.items.push({x:60+Math.random()*680,y:60+Math.random()*300,r:25,emoji:['🥚','🐣','💎'][Math.floor(Math.random()*3)],life:4});$('message').textContent='Ei gefunden! +10 Punkte'}}});
+window.addEventListener('keydown',e=>{let map={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',a:'left',d:'right',w:'up',' ':'up'};if(map[e.key]){keys[map[e.key]]=true;e.preventDefault()}});window.addEventListener('keyup',e=>{let map={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',a:'left',d:'right',w:'up',' ':'up'};if(map[e.key])keys[map[e.key]]=false});
 </script>
 </body></html>
